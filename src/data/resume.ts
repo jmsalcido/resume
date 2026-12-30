@@ -42,6 +42,13 @@ const resume: Resume = {
   ],
   softwareTimeline: [
     {
+      position: 'R&D Consultant',
+      company: 'Probably Genetic',
+      location: '',
+      time: 'Dec 2026 - Present',
+      description: 'I consult on research and development projects, including **AI-assisted phenotype harmonization**.'
+    },
+    {
       position: 'Senior Software Engineer (Founding Engineer)',
       company: 'Probably Genetic',
       location: 'Remote',
