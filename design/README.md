@@ -4,10 +4,6 @@
 
 This design system captures the visual identity, tone, and UI language for **Jose Salcido** — entrepreneur, stoic thinker, and creative mind. The brand lives at the intersection of Japanese ukiyo-e aesthetics, calm business authority, and quiet cool. Think deep ocean blues, warm woodblock ink, and intentional restraint.
 
-**Sources provided:**
-- Brand color palette (manual specification — no Figma or codebase attached)
-- Personal brand brief describing aesthetic, philosophy, and personality
-
 ---
 
 ## Brand Personality
@@ -116,15 +112,10 @@ Deep ocean blues anchor the palette. Warm red-orange accents are used sparingly 
 - Grain/texture overlay on images
 - No stock-photo warmth or bright lifestyle photography
 
-### Iconography
-See ICONOGRAPHY section in README below.
-
----
-
 ## Iconography
 
 - **No custom icon font** — icons used sparingly, line-weight style
-- **CDN source**: Lucide Icons (lucide.dev) — clean 1.5px stroke, consistent geometry
+- Use Lucide icons from `lucide-react` with a consistent 1.5px stroke.
 - No emoji as icons
 - Icons primarily used for navigation, status, and form affordances
 - Never decorative — always functional
@@ -137,7 +128,6 @@ See ICONOGRAPHY section in README below.
 |---|---|
 | `README.md` | This file — brand overview and guidelines |
 | `colors_and_type.css` | CSS custom properties for all tokens + semantic aliases |
-| `SKILL.md` | Agent skill definition for Claude Code |
 | `preview/colors-core.html` | All 10 brand swatches |
 | `preview/colors-semantic.html` | Semantic CSS variable aliases |
 | `preview/type-display.html` | Shippori Mincho display type scale |
@@ -149,12 +139,3 @@ See ICONOGRAPHY section in README below.
 | `preview/components-badges-inputs.html` | Badges + form inputs |
 | `preview/components-nav.html` | Navigation bar + footer |
 | `preview/brand-wordmark.html` | Wordmark lockup |
-| `ui_kits/website/index.html` | Full personal brand website (interactive) |
-| `ui_kits/website/Nav.jsx` | Top navigation component |
-| `ui_kits/website/Hero.jsx` | Hero section |
-| `ui_kits/website/About.jsx` | About / pillars section |
-| `ui_kits/website/Work.jsx` | Work / projects grid |
-| `ui_kits/website/Writing.jsx` | Writing / blog list |
-| `ui_kits/website/Contact.jsx` | Contact form |
-| `ui_kits/website/Footer.jsx` | Footer strip |
-| `ui_kits/website/App.jsx` | Root app + page router |
