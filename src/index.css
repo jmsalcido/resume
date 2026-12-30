@@ -188,6 +188,22 @@ a {
   border-top: 1px solid var(--border-subtle);
 }
 
+.company-logo {
+  width: 160px;
+  height: 72px;
+  padding: 16px;
+  object-fit: contain;
+  background: var(--text-main);
+  border-radius: 4px;
+}
+
+.company-logo[src="/logos/perro.svg"],
+.company-logo[src="/logos/probably-genetic.svg"] {
+  background: transparent;
+  padding: 0;
+  object-position: left;
+}
+
 .resume-body article:first-of-type {
   margin-top: 32px;
 }
