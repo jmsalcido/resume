@@ -15,7 +15,10 @@ export default function Home() {
       <title>Jose Salcido</title>
       <header className="flex items-center justify-between">
         <span className="font-display text-3xl font-semibold tracking-tight">JS<span className="text-[var(--accent-orange)]">.</span></span>
-        <Link to="/resume">Résumé <ArrowRight size={18} aria-hidden="true" /></Link>
+        <nav aria-label="Main" className="flex items-center gap-6">
+          <a href="https://blog.otfusion.org/">Blog <ArrowUpRight size={18} aria-hidden="true" /></a>
+          <Link to="/resume">Résumé <ArrowRight size={18} aria-hidden="true" /></Link>
+        </nav>
       </header>
       <main className="coast-intro animate-fade-up">
         <p className="flex items-center gap-4 font-mono text-xs tracking-wider text-[var(--accent-sand)]">
