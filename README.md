@@ -1,104 +1,20 @@
-# Jose Salcido - Resume
+# Jose Salcido
 
-A modern, responsive resume website built with Vite, React, TypeScript, and Tailwind CSS.
+Personal website built with React, TypeScript, Vite, and Tailwind CSS.
 
-## Tech Stack
+- [Home](src/components/Home.tsx) serves `/`.
+- [Résumé](src/components/Resume.tsx) serves `/resume`.
+- [App](src/App.tsx) redirects the old experience, skills, and contact URLs to résumé sections.
 
-- **Vite** - Build tool and development server
-- **React 19** - Modern React with hooks
-- **TypeScript** - Type-safe development
-- **Tailwind CSS 4.x** - Utility-first CSS framework
-- **React Router DOM** - Client-side routing
-- **React Markdown** - Markdown rendering for descriptions
-- **PostHog** - Privacy-focused analytics
-
-## Project Structure
-
-```
-src/
-├── components/
-│   ├── Layout.tsx          # Main layout with navigation
-│   ├── Home.tsx            # Landing page
-│   ├── ExperiencePage.tsx # Work history (/experience)
-│   ├── SkillsPage.tsx      # Skills & highlights (/skills)
-│   ├── ContactPage.tsx     # Contact info (/contact)
-│   ├── Navigation.tsx      # Navigation component
-│   ├── Sidebar/            # Profile, Education, Languages, Interests
-│   ├── MainContent/        # Summary, Experience, Skills, Projects
-│   └── Footer/
-├── data/
-│   ├── developer.ts       # Personal info, education, languages, interests
-│   └── resume.ts          # Professional experience, skills, ventures
-└── utils/
-    └── analytics.ts       # PostHog integration
-```
-
-## Routes
-
-- `/` - Home / Summary
-- `/experience` - Work experience timeline
-- `/skills` - Skills and highlights
-- `/contact` - Contact information
+Edit the content in [src/data](src/data) and the shared styles in [src/index.css](src/index.css). Follow the [brand guide](design/README.md).
 
 ## Development
 
-### Prerequisites
+Use the Node version in `.node-version`. Run `npm ci` and then `npm run dev`.
 
-- Node.js 18+
-- npm
+Run `npm run lint` and `npm run build` before deploying. Use `npm run preview` to check the production build locally. Netlify serves `dist/` with the fallback in [netlify.toml](netlify.toml).
 
-### Installation
-
-```bash
-npm install
-```
-
-### Development Server
-
-```bash
-npm run dev
-```
-
-The application will be available at `http://localhost:5173`
-
-### Build for Production
-
-```bash
-npm run build
-```
-
-### Preview Production Build
-
-```bash
-npm run preview
-```
-
-### Lint
-
-```bash
-npm run lint
-```
-
-## Analytics
-
-This site uses PostHog for privacy-focused analytics. To enable:
-
-1. Create a PostHog account at [posthog.com](https://posthog.com)
-2. Add your API key to `.env.local`:
-   ```
-   VITE_POSTHOG_API_KEY=your_api_key
-   VITE_POSTHOG_HOST=https://app.posthog.com
-   ```
-
-## Deployment
-
-This is a static site that can be deployed to any static hosting service:
-
-- Vercel
-- Netlify
-- GitHub Pages
-- AWS S3
-- Any static file server
+PostHog reads `VITE_PUBLIC_POSTHOG_KEY` and `VITE_PUBLIC_POSTHOG_HOST` from the environment or `.env.local`.
 
 ## License
 

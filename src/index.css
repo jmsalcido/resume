@@ -4,28 +4,12 @@
 
 :root {
   --bg-deep: #063C6B;
-  --bg-ocean: #114D8A;
-  --bg-elevated: #1A5A9E;
-  --primary: #1675A6;
   --primary-soft: #6FA3C2;
-  --accent-red: #F02E2B;
   --accent-orange: #F07A20;
   --accent-sand: #F2B48C;
   --text-main: #F2F1F0;
   --text-muted: #CFD3D2;
-  --shadow-color: #743D4C;
   --border-subtle: rgba(207, 211, 210, 0.15);
-  --border-default: rgba(207, 211, 210, 0.25);
-  --shadow-card: 0 4px 24px rgba(6, 60, 107, 0.5);
-  --shadow-warm: 0 4px 16px rgba(116, 61, 76, 0.3);
-
-  --bg: var(--bg-deep);
-  --ink: var(--text-main);
-  --muted: rgba(207, 211, 210, 0.72);
-  --accent: var(--accent-orange);
-  --accent-2: var(--primary-soft);
-  --border: var(--border-subtle);
-  --shadow: var(--shadow-card);
 }
 
 html {
@@ -59,7 +43,6 @@ body::before {
   background-size: 11px 11px, 100% 40px;
 }
 
-button,
 a {
   transition-duration: 200ms;
   transition-timing-function: ease-out;
@@ -84,22 +67,6 @@ a {
   background: var(--accent-orange);
 }
 
-.brand-surface {
-  border: 1px solid var(--border-subtle);
-  border-radius: 8px;
-  background: rgba(17, 77, 138, 0.72);
-  box-shadow: var(--shadow-card);
-}
-
-@keyframes wave-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-
-.wave-1 { animation: wave-float 7s ease-in-out infinite; }
-.wave-2 { animation: wave-float 9s ease-in-out infinite 1.2s; }
-.wave-3 { animation: wave-float 8s ease-in-out infinite 2.4s; }
-
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -115,87 +82,159 @@ a {
   animation: fadeUp 0.4s ease-out both;
 }
 
-@keyframes caughtFloat {
-  0% { opacity: 1; transform: translateX(-50%) translateY(0); }
-  100% { opacity: 0; transform: translateX(-50%) translateY(-36px); }
+.coast {
+  position: relative;
+  min-height: 100svh;
+  padding: 4svh 7vw;
+  background: #063455 url('/images/coast.jpg') 72% center / cover no-repeat;
 }
 
-.animate-caught {
-  animation: caughtFloat 0.9s ease-out forwards;
+.coast-intro {
+  margin: 17svh 0 0 3vw;
+  max-width: 46vw;
 }
 
-@keyframes itemDrop {
-  from { opacity: 0; transform: translate(-50%, -50%) scale(0.86); }
-  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.coast h1 {
+  font-size: clamp(48px, 7vw, 112px);
 }
 
-.animate-item-drop {
-  animation: itemDrop 0.25s ease-out forwards;
+.coast a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.coast a:hover {
+  color: var(--primary-soft);
+}
+
+.coast a:active {
+  transform: scale(.97);
+}
+
+@media (max-aspect-ratio: 6/5) {
+  .coast {
+    padding: 24px 7vw 48svh;
+    background-position: right bottom;
+    background-size: max(100%, 107svh) auto;
+    isolation: isolate;
+  }
+
+  .coast::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(#063455 calc(100% - 60svh), transparent calc(100% - 38svh));
+  }
+
+  .coast-intro {
+    margin: 8svh 0 0;
+    max-width: none;
+  }
+
+  .coast h1 {
+    font-size: clamp(40px, 12vw, 80px);
+  }
+}
+
+@media (min-aspect-ratio: 6/5) and (max-height: 660px) {
+  .coast-intro {
+    margin-top: 6svh;
+    padding-bottom: 32px;
+  }
+
+  .coast-intro > p {
+    font-size: 14px;
+  }
+
+  .coast h1 {
+    margin-block: 12px;
+  }
+}
+
+.resume-cover {
+  min-height: 84svh;
+  mask-image: linear-gradient(black 76%, transparent);
+}
+
+.resume-cover .coast-intro {
+  margin-top: 12svh;
+}
+
+.resume-body section {
+  padding-top: 64px;
+}
+
+.resume-body h2 {
+  font: 400 clamp(32px, 4vw, 48px)/1.25 'Shippori Mincho', Georgia, serif;
+  margin-bottom: 32px;
+}
+
+.resume-body h2::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: var(--accent-orange);
+  margin-bottom: 16px;
+}
+
+.resume-body article {
+  display: grid;
+  gap: 16px;
+  padding: 32px 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.resume-body article:first-of-type {
+  margin-top: 32px;
+}
+
+.resume-body a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent-sand);
+}
+
+.resume-body a:hover {
+  color: var(--primary-soft);
+}
+
+@media (min-width: 768px) {
+  .resume-body article {
+    grid-template-columns: 28% 1fr;
+  }
+}
+
+@media (max-aspect-ratio: 6/5), (max-height: 660px) {
+  .resume-cover .coast-intro {
+    margin-top: 6svh;
+  }
 }
 
 @media print {
-  :root {
-    --bg: #ffffff;
-    --ink: #111111;
-    --muted: #333333;
-    --accent: #000000;
-    --accent-2: #000000;
-    --border: rgba(0, 0, 0, 0.18);
-    --shadow: none;
-  }
-
   * {
     animation: none !important;
-    box-shadow: none !important;
-    text-shadow: none !important;
     background: transparent !important;
-    opacity: 1 !important;
-    color: #000000 !important;
+    color: black !important;
   }
 
-  body {
-    background: #ffffff !important;
-    color: #000000 !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-
-  body::before,
-  nav,
-  .screen-only {
+  body::before, header, nav {
     display: none !important;
   }
 
-  main {
-    padding: 0 !important;
+  .coast, .coast-intro, .resume-body {
+    min-height: 0;
+    max-width: none;
+    margin: 0 !important;
+    padding: 0;
+    mask-image: none;
   }
 
-  header,
-  section,
-  footer,
   article {
     break-inside: avoid;
-    page-break-inside: avoid;
   }
-
-  a {
-    color: #000000 !important;
-    text-decoration: none !important;
-  }
-
-  .grid {
-    display: block !important;
-  }
-
-  [class*="border"] {
-    border: none !important;
-  }
-
-  .print-only {
-    display: block !important;
-  }
-}
-
-.print-only {
-  display: none;
 }

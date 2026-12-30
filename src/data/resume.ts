@@ -1,4 +1,4 @@
-export interface Experience {
+interface Experience {
   position: string;
   company: string;
   location: string;
@@ -8,41 +8,23 @@ export interface Experience {
   technologies?: string[];
 }
 
-export interface Project {
+interface Project {
   name: string;
   url: string;
   description: string;
 }
 
-export interface Projects {
-  header: string;
-  items: Project[];
-}
-
-export interface Skill {
-  name: string;
-  value: number;
-}
-
-export interface Resume {
-  headline: string;
+interface Resume {
   summary: string;
-  focusAreas: string[];
   highlights: string[];
   leadership: Experience[];
   softwareTimeline: Experience[];
-  ventures: Projects;
-  skills: Skill[];
+  ventures: Project[];
+  skills: string[];
 }
 
 const resume: Resume = {
-  headline: 'Director of Business and CEO of a coffee roaster spanning commercial and specialty programs, blending brand leadership, operations, and craft roasting with a deep foundation in software engineering.',
   summary: 'I lead a community-first coffee roasting business with a focus on product excellence, hospitality, and sustainable growth. My background in software engineering informs how I build systems, design customer experiences, and scale operations with clarity and discipline. I thrive at the intersection of craft, business, and technology.',
-  focusAreas: [
-    'Business leadership & operations',
-    'Coffee sourcing, roasting & retail',
-    'Product strategy & software systems'
-  ],
   highlights: [
     'Own end-to-end business strategy, pricing, operations, and customer experience for a specialty roaster and cafe.',
     'Build data-informed systems for inventory, roasting schedules, and service quality to keep teams aligned.',
@@ -184,65 +166,37 @@ const resume: Resume = {
     }
   ],
 
-  ventures: {
-    header: 'Ventures and community collaborations that reflect my mix of business, product, and culture.',
-    items: [
-      {
-        name: 'Culto al Perro Café',
-        url: 'https://perro.cafe',
-        description: 'Specialty coffee roaster and cafe focused on community, hospitality, and high-quality sourcing and roasting.'
-      },
-      {
-        name: 'Batos Jugando',
-        url: 'https://batosjugando.com',
-        description: 'A digital community for gamers with podcasts, streaming content, and collaborative projects.'
-      },
-      {
-        name: 'Juegathon',
-        url: 'https://juegathon.com',
-        description: 'An annual charity gaming event that supports local causes through gameplay and community partnerships.'
-      },
-      {
-        name: 'Valorya the Blacksmith',
-        url: 'https://gatomocho.com/game/valorya-blacksmith',
-        description: 'An indie PC/Mac game where I composed the original soundtrack and supported production.'
-      }
-    ]
-  },
-
-  skills: [
+  ventures: [
     {
-      name: 'Business Operations',
-      value: 92
+      name: 'Culto al Perro Café',
+      url: 'https://perro.cafe',
+      description: 'Specialty coffee roaster and cafe focused on community, hospitality, and high-quality sourcing and roasting.'
     },
     {
-      name: 'Roasting & Sourcing',
-      value: 90
+      name: 'Batos Jugando',
+      url: 'https://batosjugando.com',
+      description: 'A digital community for gamers with podcasts, streaming content, and collaborative projects.'
     },
     {
-      name: 'Brand & Customer Experience',
-      value: 88
+      name: 'Juegathon',
+      url: 'https://juegathon.com',
+      description: 'An annual charity gaming event that supports local causes through gameplay and community partnerships.'
     },
     {
-      name: 'Product & Strategy',
-      value: 86
-    },
-    {
-      name: 'Python & Django',
-      value: 82
-    },
-    {
-      name: 'Java & JVM',
-      value: 80
-    },
-    {
-      name: 'Cloud Infrastructure',
-      value: 78
-    },
-    {
-      name: 'Data & Analytics',
-      value: 75
+      name: 'Valorya the Blacksmith',
+      url: 'https://gatomocho.com/game/valorya-blacksmith',
+      description: 'An indie PC/Mac game where I composed the original soundtrack and supported production.'
     }
+  ],
+  skills: [
+    'Business Operations',
+    'Roasting & Sourcing',
+    'Brand & Customer Experience',
+    'Product & Strategy',
+    'Python & Django',
+    'Java & JVM',
+    'Cloud Infrastructure',
+    'Data & Analytics',
   ]
 };
 
